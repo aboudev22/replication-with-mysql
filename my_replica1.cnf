@@ -1,0 +1,4 @@
+[msqld]
+server-id=2
+super_read_only=ON
+relay-log=relay-bin

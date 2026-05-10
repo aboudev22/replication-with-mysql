@@ -1,0 +1,30 @@
+services:
+  mysql_master:
+    image: mysql:8.0
+    container_name: mysql_master
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345678
+    ports:
+      - "3301:3306"
+    volumes:
+      - mysql_master_data:/var/lib/mysql
+      - C:\docker\projet-bd\my_source.cnf:/etc/mysql/conf.d/my.cnf
+    command: --server-id=1 --log-bin=mysql-bin
+
+  mysql_slave:
+    image: mysql:8.0
+    container_name: mysql_slave
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345678
+    ports:
+      - "3302:3306"
+    volumes:
+      - mysql_slave_data:/var/lib/mysql
+      - C:\docker\projet-bd\my_replica.cnf:/etc/mysql/conf.d/my.cnf
+    command: --server-id=2
+
+volumes:
+  mysql_master_data:
+  mysql_slave_data:
